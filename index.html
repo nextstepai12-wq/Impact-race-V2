@@ -172,10 +172,19 @@ html{-webkit-text-size-adjust:100%}body{padding-bottom:env(safe-area-inset-botto
  body{padding-bottom:64px}.ftg{gap:22px}
  canvas.card{max-width:300px}
 }
+/* ===== إصلاح الفراغ الجانبي على الجوال ===== */
+.bgx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.bl{position:absolute}
+html,body{max-width:100%}body{overflow-x:clip}.w{overflow-x:clip;max-width:100%}
+.hero2::before{inset:-30px 0}
+.hero2>*,.ab>*,.tl>*,.prz>*,.podium2>*,.ftg>*,.g>*{min-width:0}
+.hero2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.ab{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.tl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prz{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}.podium2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}.ftg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+.hero2 .stage{max-width:100%}
+@media(max-width:820px){.hero2,.ab,.tl,.ftg{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div id="sp"></div><div class="bl b1"></div><div class="bl b2"></div>
+<div id="sp"></div><div class="bgx"><div class="bl b1"></div><div class="bl b2"></div></div>
 <div class="w">
 <nav><a class="b" href="#/"><img src="assets/logo.png" alt=""><span class="bn"><small>NextStep AI</small><b>سباق <i>الأثر</i></b></span></a><div class="l" id="nav"></div></nav>
 <main id="app"></main>
